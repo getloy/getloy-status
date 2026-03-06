@@ -1,0 +1,55 @@
+owner: getloy
+repo: getloy-status
+assignees:
+  - z3d
+
+sites:
+  - name: Exchange Rates API
+    url: https://api.getloy.com/rate/
+    icon: https://api.getloy.com/favicon.ico
+
+  - name: NSSF Exchange Rate
+    url: https://api.getloy.com/rate/nssf
+    icon: https://api.getloy.com/favicon.ico
+
+  - name: NBC Cambodia (upstream)
+    url: https://www.nbc.gov.kh/
+    expectedStatusCodes:
+      - 200
+      - 301
+      - 302
+      - 403
+
+  - name: NSSF Cambodia (upstream)
+    url: https://www.nssf.gov.kh/
+    expectedStatusCodes:
+      - 200
+      - 301
+      - 302
+      - 403
+
+status-website:
+  cname: status.getloy.com
+  logoUrl: https://getloy.com/logo.png
+  name: GetLoy Status
+  theme: light
+  navbar:
+    - title: GetLoy
+      href: https://getloy.com
+
+workflowSchedule:
+  graphs: "0 0 * * *"
+  responseTime: "0 23 * * *"
+  staticSite: "0 1 * * *"
+  summary: "0 0 * * *"
+  updateTemplate: "0 0 * * *"
+  updates: "*/5 * * * *"
+
+i18n:
+  activeIncidents: Active Incidents
+  allSystemsOperational: All systems operational
+  incidentReport: Incident Report
+  noActiveIncidents: No active incidents
+  pastIncidents: Past Incidents
+  pastIncidentsDays: 7
+  liveStatus: Live Status
