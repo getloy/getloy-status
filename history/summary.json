@@ -1,0 +1,80 @@
+[
+  {
+    "name": "Exchange Rates API",
+    "url": "https://api.getloy.com/rate/",
+    "icon": "https://api.getloy.com/favicon.ico",
+    "slug": "exchange-rates-api",
+    "status": "down",
+    "uptime": "4.00%",
+    "uptimeDay": "4.00%",
+    "uptimeWeek": "4.00%",
+    "uptimeMonth": "4.00%",
+    "uptimeYear": "4.00%",
+    "time": 920,
+    "timeDay": 920,
+    "timeWeek": 920,
+    "timeMonth": 920,
+    "timeYear": 920,
+    "dailyMinutesDown": {
+      "2026-03-07": 1
+    }
+  },
+  {
+    "name": "NSSF Exchange Rate",
+    "url": "https://api.getloy.com/rate/nssf",
+    "icon": "https://api.getloy.com/favicon.ico",
+    "slug": "nssf-exchange-rate",
+    "status": "down",
+    "uptime": "9.31%",
+    "uptimeDay": "9.31%",
+    "uptimeWeek": "9.31%",
+    "uptimeMonth": "9.31%",
+    "uptimeYear": "9.31%",
+    "time": 851,
+    "timeDay": 851,
+    "timeWeek": 851,
+    "timeMonth": 851,
+    "timeYear": 851,
+    "dailyMinutesDown": {
+      "2026-03-07": 1
+    }
+  },
+  {
+    "name": "NBC Cambodia (upstream)",
+    "url": "https://www.nbc.gov.kh/",
+    "icon": "https://icons.duckduckgo.com/ip3/www.nbc.gov.kh.ico",
+    "slug": "nbc-cambodia-upstream",
+    "status": "down",
+    "uptime": "88.25%",
+    "uptimeDay": "88.25%",
+    "uptimeWeek": "88.25%",
+    "uptimeMonth": "88.25%",
+    "uptimeYear": "88.25%",
+    "time": 0,
+    "timeDay": 0,
+    "timeWeek": 0,
+    "timeMonth": 0,
+    "timeYear": 0,
+    "dailyMinutesDown": {
+      "2026-03-07": 0
+    }
+  },
+  {
+    "name": "NSSF Cambodia (upstream)",
+    "url": "https://www.nssf.gov.kh/",
+    "icon": "https://icons.duckduckgo.com/ip3/www.nssf.gov.kh.ico",
+    "slug": "nssf-cambodia-upstream",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 848,
+    "timeDay": 848,
+    "timeWeek": 848,
+    "timeMonth": 848,
+    "timeYear": 848,
+    "dailyMinutesDown": {}
+  }
+]
