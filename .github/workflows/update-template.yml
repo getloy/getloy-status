@@ -7,9 +7,6 @@ jobs:
   release:
     name: Update template
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      workflows: write
     steps:
       - uses: actions/checkout@v4
       - uses: upptime/uptime-monitor@v1.46.5
