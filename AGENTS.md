@@ -1,0 +1,76 @@
+# GetLoy Status Page
+
+Upptime-based status page for GetLoy services, published at
+https://status.getloy.com (GitHub Pages, served from the `gh-pages` branch).
+
+## Monitors
+
+`.upptimerc.yml` is the single source of truth for what is checked and how.
+
+| Monitor | Target | Notes |
+|---|---|---|
+| Exchange Rates API | `https://api.getloy.com/rate/` | sends `X-API-KEY` from the repo Actions secret `GETLOY_RATES_API_KEY` |
+| NSSF Exchange Rate | `https://api.getloy.com/rate/nssf` | same secret |
+| NBC Cambodia (upstream) | `https://www.nbc.gov.kh/` | needs the browser User-Agent in the config: NBC answers 403 to default/bot UAs |
+| NSSF Cambodia (upstream) | `https://www.nssf.gov.kh/` | same browser User-Agent |
+
+Known behaviour of the NBC monitor (checked 2026-12-24): NBC answers **403 to
+GitHub Actions runner IPs even with the browser User-Agent** (the same UA gets
+200 from a normal residential/office IP, and node-libcurl was verified locally
+to send the header UA over its built-in default). 403 is therefore in NBC's
+`expectedStatusCodes`, and the monitor confirms NBC is reachable and answering,
+not that it serves content to us. The authenticated rates-API monitors above
+are the reliable business signal; the rates API reads MEF as its primary source
+and only falls back to NBC.
+
+How the secret reaches the monitors: the generated workflows pass a
+`SECRETS_CONTEXT` env built from an allowlist the generator derives from the
+`$GETLOY_RATES_API_KEY` reference in `.upptimerc.yml`; the action hydrates it
+into its environment before making requests. To rotate the key: update the
+Actions secret in repo Settings, no code change needed.
+
+## Workflows
+
+- **Uptime CI** (every 5 min): runs the monitors, commits results into
+  `history/`, opens and closes incident issues (assigned to `jflaflamme`).
+- **Response Time CI** (daily 23:00 UTC): response times per monitor.
+- **Static Site CI** (daily 01:00 UTC): builds the status site and deploys it
+  to `gh-pages` (peaceiris/actions-gh-pages).
+- **Summary CI** (daily 00:00 UTC): refreshes the README summary.
+- **Graphs CI** (daily 00:00 UTC): regenerates uptime graphs.
+- **Setup CI**: one-time repository setup (labels, incident issue template).
+- **Update Template CI** and **Updates CI**: intentionally disabled.
+  Update Template regenerates every workflow daily and cannot push
+  `.github/workflows/*` changes with `GITHUB_TOKEN` (that needs the
+  `workflows` permission, which no workflow can grant itself), and Updates CI
+  uses an action on the removed node12 runtime. To upgrade Upptime: bump the
+  `upptime/uptime-monitor@vX` pins by hand, or run the generator locally
+  (`node dist/index.js` from the upptime/uptime-monitor repo at the target
+  tag, with `INPUT_COMMAND=update-template`, `GITHUB_REPOSITORY` and a token
+  in the environment) and push the result as a human.
+
+## Running things by hand
+
+```sh
+# run the monitors now
+gh api repos/getloy/getloy-status/actions/workflows/uptime.yml/dispatches -X POST -f ref=main
+# rebuild and redeploy the site now
+gh api repos/getloy/getloy-status/actions/workflows/site.yml/dispatches -X POST -f ref=main
+# watch
+gh run list --repo getloy/getloy-status
+```
+
+## Infrastructure facts
+
+- The repo is **public**: GitHub Pages on the current plan does not support
+  private repositories, and the contents (monitor config, uptime results)
+  hold nothing secret.
+- Pages source: `gh-pages` branch (legacy build), created and updated by
+  Static Site CI. The custom domain comes from the `CNAME` file in the
+  deployed export.
+- DNS: Cloudflare zone `getloy.com` (Innolabs Geekho account), record
+  `status CNAME getloy.github.io`, **DNS-only (not proxied)** so GitHub can
+  issue and renew its own Let's Encrypt certificate. Do not enable the
+  Cloudflare proxy on this record without re-testing certificate issuance.
+- Incident issues are the alert channel: a monitor that flips to down opens
+  an issue assigned to `jflaflamme` and closes it when the monitor recovers.
