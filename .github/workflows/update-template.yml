@@ -11,6 +11,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: upptime/uptime-monitor@v1.41.0
         with:
-          command: "update"
+          command: "update-template"
         env:
           GH_PAT: ${{ secrets.GH_PAT }}

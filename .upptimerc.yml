@@ -1,19 +1,24 @@
 owner: getloy
 repo: getloy-status
 assignees:
-  - z3d
+  - jflaflamme
 
 sites:
   - name: Exchange Rates API
     url: https://api.getloy.com/rate/
-    icon: https://api.getloy.com/favicon.ico
+    headers:
+      - "X-API-KEY: $GETLOY_RATES_API_KEY"
 
   - name: NSSF Exchange Rate
     url: https://api.getloy.com/rate/nssf
-    icon: https://api.getloy.com/favicon.ico
+    headers:
+      - "X-API-KEY: $GETLOY_RATES_API_KEY"
 
   - name: NBC Cambodia (upstream)
     url: https://www.nbc.gov.kh/
+    headers:
+      - "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      - "Accept-Language: en-US,en;q=0.9"
     expectedStatusCodes:
       - 200
       - 301
@@ -22,6 +27,9 @@ sites:
 
   - name: NSSF Cambodia (upstream)
     url: https://www.nssf.gov.kh/
+    headers:
+      - "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      - "Accept-Language: en-US,en;q=0.9"
     expectedStatusCodes:
       - 200
       - 301
@@ -30,7 +38,7 @@ sites:
 
 status-website:
   cname: status.getloy.com
-  logoUrl: https://getloy.com/logo.png
+  logoUrl: https://getloy.com/assets/getloy-logo.svg
   name: GetLoy Status
   theme: light
   navbar:
@@ -43,13 +51,4 @@ workflowSchedule:
   staticSite: "0 1 * * *"
   summary: "0 0 * * *"
   updateTemplate: "0 0 * * *"
-  updates: "*/5 * * * *"
-
-i18n:
-  activeIncidents: Active Incidents
-  allSystemsOperational: All systems operational
-  incidentReport: Incident Report
-  noActiveIncidents: No active incidents
-  pastIncidents: Past Incidents
-  pastIncidentsDays: 7
-  liveStatus: Live Status
+  uptime: "*/5 * * * *"
