@@ -1,7 +1,7 @@
 url: https://api.getloy.com/rate/
-status: down
-code: 403
-responseTime: 920
-lastUpdated: 2026-03-07T11:58:22.137Z
+status: up
+code: 200
+responseTime: 2074
+lastUpdated: 2026-12-24T05:48:08.810Z
 startTime: 2026-03-07T11:58:20.082Z
 generator: Upptime <https://github.com/upptime/upptime>
