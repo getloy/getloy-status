@@ -39,10 +39,10 @@ sites:
 status-website:
   cname: status.getloy.com
   logoUrl: https://getloy.com/assets/getloy-logo.svg
-  name: GetLoy Status
+  name: Getloy Status
   theme: light
   navbar:
-    - title: GetLoy
+    - title: Getloy
       href: https://getloy.com
 
 workflowSchedule:

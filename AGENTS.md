@@ -1,7 +1,10 @@
-# GetLoy Status Page
+# Getloy Status Page
 
-Upptime-based status page for GetLoy services, published at
+Upptime-based status page for Getloy services, published at
 https://status.getloy.com (GitHub Pages, served from the `gh-pages` branch).
+
+Brand spelling: the product is written **Getloy** (capital G, the rest lower
+case), never "GetLoy". (Jeff, 24 Dec 2026)
 
 ## Monitors
 

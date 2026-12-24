@@ -1,10 +1,10 @@
-# GetLoy Status
+# Getloy Status
 
-Status page for GetLoy ecosystem services, powered by [Upptime](https://upptime.js.org).
+Status page for Getloy ecosystem services, powered by [Upptime](https://upptime.js.org).
 
 ## Monitored Services
 
-### GetLoy APIs
+### Getloy APIs
 
 - Exchange Rates API (`/rate/`)
 - NSSF Exchange Rate (`/rate/nssf`)
