@@ -18,4 +18,3 @@ Status page for Getloy ecosystem services, powered by [Upptime](https://upptime.
 
 - Bakong API (NBC)
 - ABA PayWay API
-- ACLEDA e-payment gateway

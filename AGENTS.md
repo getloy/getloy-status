@@ -18,7 +18,6 @@ case), never "GetLoy". (Jeff, 24 Dec 2026)
 | NSSF Cambodia (upstream) | `https://www.nssf.gov.kh/` | same browser User-Agent |
 | Bakong API (NBC) | `https://api-bakong.nbc.gov.kh/v1/check_transaction_by_md5` | GET with no token: answers when up (401/405), 503 with "Service is currently unavailable" (errorCode 20) when NBC's API is down, as on 25 Dec 2026 from 16:33 ICT. Never put a Bakong token here: real checks are limited to 100 a day, shared with posinfra |
 | ABA PayWay API | `https://checkout.payway.com.kh/api/payment-gateway/v1/payments/purchase` | GET answers 405 (the API takes POST): proves the gateway answers |
-| ACLEDA e-payment gateway | `https://epayment.acledabank.com.kh:8443/` | root answers 302. The API path holds a merchant's service name, which stays out of this public repo |
 
 Known behaviour of the NBC monitor (checked 2026-12-24): NBC answers **403 to
 GitHub Actions runner IPs even with the browser User-Agent** (the same UA gets
@@ -34,6 +33,10 @@ How the secret reaches the monitors: the generated workflows pass a
 `$GETLOY_RATES_API_KEY` reference in `.upptimerc.yml`; the action hydrates it
 into its environment before making requests. To rotate the key: update the
 Actions secret in repo Settings, no code change needed.
+
+Not monitored here: **ACLEDA's e-payment gateway** (`epayment.acledabank.com.kh:8443`). It answers 302 from
+Cambodia and from chaktomuk (Singapore), but GitHub Actions runners get no answer at all (timeout, code 0;
+checked 25 Dec 2026), so it would show down all the time. It needs a check run from an Asian host instead.
 
 ## Workflows
 

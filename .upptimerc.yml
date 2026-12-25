@@ -55,14 +55,6 @@ sites:
     expectedStatusCodes:
       - 405
 
-  - name: ACLEDA e-payment gateway
-    url: https://epayment.acledabank.com.kh:8443/
-    headers:
-      - "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-    expectedStatusCodes:
-      - 200
-      - 301
-      - 302
 
 status-website:
   cname: status.getloy.com
