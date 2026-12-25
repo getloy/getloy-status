@@ -4,8 +4,8 @@
 # without reading AGENTS.md ("Monitoring runs on the office Pi").
 name: Prober CI
 on:
-  schedule:
-    - cron: "*/5 * * * *"
+  # triggered by Prober Schedule (prober-schedule.yml): GitHub never created
+  # scheduled runs for this self-hosted workflow, so the cron lives there
   workflow_dispatch:
 concurrency:
   group: ${{ github.repository }}-prober

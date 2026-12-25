@@ -88,6 +88,11 @@ commits `history/<slug>.yml` in the same format, opens and closes incident
 issues (except the slugs listed in the maintenance issue), and sends a
 Telegram message on every state change.
 
+The 5-minute cron lives in `.github/workflows/prober-schedule.yml`: a hosted
+workflow dispatches prober.yml with `gh workflow run`, because GitHub never
+created scheduled runs for the self-hosted workflow itself (its own schedule
+stayed dead; hosted schedules fire fine here).
+
 Why not the Upptime action on the Pi: its dist bundles an x86-64 native
 node-libcurl binding; on arm64 the prebuild needs GLIBCXX_3.4.32 and GLIBC_2.38,
 which Debian 12 on the Pi lacks, and compiling node-libcurl 5.0.2 from source

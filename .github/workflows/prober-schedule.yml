@@ -1,0 +1,20 @@
+# Kicks Prober CI every 5 minutes. The cron lives HERE, on a hosted runner,
+# because GitHub never created scheduled runs for the self-hosted prober.yml
+# (its own schedule stayed dead; hosted schedules fire fine in this repo).
+# This workflow only dispatches prober.yml, which runs on the office Pi.
+name: Prober Schedule
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  kick:
+    name: Kick the Pi prober
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch Prober CI
+        run: gh workflow run prober.yml --repo getloy/getloy-status --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
