@@ -1,7 +1,7 @@
 # Kicks Prober CI every 5 minutes. The cron lives HERE, on a hosted runner,
 # because GitHub never created scheduled runs for the self-hosted prober.yml
 # (its own schedule stayed dead; hosted schedules fire fine in this repo).
-# This workflow only dispatches prober.yml, which runs on the office Pi.
+# This workflow only dispatches prober.yml, which runs on the egress host.
 name: Prober Schedule
 on:
   schedule:

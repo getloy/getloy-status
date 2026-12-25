@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Getloy status prober. Runs on the office Pi (Cambodia egress) through the
-// self-hosted runner "innorpi42-prober", every 5 minutes, from .github/workflows/prober.yml.
+// Getloy status prober. Runs on our Cambodia egress host through the
+// self-hosted runner, every 5 minutes, kicked by
+// .github/workflows/prober-schedule.yml.
 //
 // Why not the Upptime action itself: its dist bundles an x86-64 native
-// node-libcurl binding; on arm64 the prebuild needs GLIBCXX_3.4.32 / GLIBC_2.38
-// which Debian 12 on the Pi does not have, and compiling 5.0.2 from source
-// fails against libcurl 7.88 (websocket API). This script is dependency-free
-// (node 22 fetch only) and writes the same history format the hosted
-// summary/graphs/site workflows consume.
+// node-libcurl binding that does not load on the arm64 runner host, and
+// compiling it from source fails against that host's libcurl. This script is
+// dependency-free (node 22 fetch only) and writes the same history format the
+// hosted summary/graphs/site workflows consume.
 //
 // Behaviour mirrors the parts of Upptime that matter here:
 //  - history/<slug>.yml per site, one commit per state change, message format
@@ -163,7 +163,7 @@ async function openIssueFor(s, slugStr, r) {
     method: "POST",
     body: JSON.stringify({
       title: `🛑 ${s.name} is down`,
-      body: `HTTP code: ${r.code}, response time: ${r.ms} ms. Checked from the office Pi (Cambodia egress) by prober/probe.mjs.`,
+      body: `HTTP code: ${r.code}, response time: ${r.ms} ms.`,
       labels: ["status", slugStr],
     }),
   });
@@ -255,7 +255,7 @@ async function main() {
       }
       await telegram(
         `${EMOJI[r.status]} Getloy status: ${site.name} is ${r.status} ` +
-          `(${r.code} in ${r.ms} ms), checked from the office Pi.`
+          `(${r.code} in ${r.ms} ms).`
       );
     }
   }

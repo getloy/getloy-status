@@ -1,7 +1,7 @@
-# Runs the monitors from the office Pi (Cambodia egress) via the self-hosted
-# runner "innorpi42-prober". The hosted Uptime CI and Response Time CI are
-# disabled: the Pi is the single writer of history/ now. Do not re-enable them
-# without reading AGENTS.md ("Monitoring runs on the office Pi").
+# Runs the monitors from our Cambodia egress host via the self-hosted runner.
+# The hosted Uptime CI and Response Time CI are disabled: this workflow is the
+# single writer of history/ now. Do not re-enable them without reading
+# AGENTS.md ("Monitoring runs on the Cambodia egress host").
 name: Prober CI
 on:
   # triggered by Prober Schedule (prober-schedule.yml): GitHub never created
@@ -13,12 +13,12 @@ concurrency:
 jobs:
   probe:
     name: Check from the office Pi
-    runs-on: [self-hosted, cambodia]
+    runs-on: [self-hosted, kh]
     steps:
       - uses: actions/checkout@v4
       - name: Run prober
-        # tee the last run to a file on the Pi: the jobs API 404s for these
-        # runs, so this file is how anyone reads what the prober did
+        # tee the last run to a file on the runner host: the jobs API 404s for
+        # these runs, so this file is how anyone reads what the prober did
         run: |
           { echo "== prober run $(date -u +%FT%TZ)"; "$HOME/node/bin/node" prober/probe.mjs; echo "exit=$?"; } > "$HOME/prober-last-run.log" 2>&1
         env:
