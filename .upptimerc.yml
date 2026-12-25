@@ -64,6 +64,64 @@ sites:
       - 301
       - 302
 
+  # More banks and payment gateways (25 Dec 2026, Jeff asked for other banks
+  # and PGs to watch). Reachability tested from the egress host first; the
+  # ones whose domains do not resolve from Cambodia are not listed.
+  - name: Canadia Bank (upstream)
+    url: https://www.canadiabank.com.kh/
+    headers:
+      - "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      - "Accept-Language: en-US,en;q=0.9"
+    expectedStatusCodes:
+      - 200
+      - 301
+      - 302
+      - 308
+
+  - name: Vattanac Bank (upstream)
+    url: https://vattanacbank.com/
+    headers:
+      - "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      - "Accept-Language: en-US,en;q=0.9"
+    expectedStatusCodes:
+      - 200
+      - 301
+      - 302
+      - 308
+
+  - name: Foreign Trade Bank (upstream)
+    url: https://www.ftb.com.kh/
+    headers:
+      - "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      - "Accept-Language: en-US,en;q=0.9"
+    expectedStatusCodes:
+      - 200
+      - 301
+      - 302
+      - 308
+
+  - name: iPay88 (upstream)
+    url: https://www.ipay88.com.kh/
+    headers:
+      - "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      - "Accept-Language: en-US,en;q=0.9"
+    expectedStatusCodes:
+      - 200
+      - 301
+      - 302
+      - 308
+
+  - name: CatPay (upstream)
+    url: https://catpay.com/
+    headers:
+      - "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      - "Accept-Language: en-US,en;q=0.9"
+    expectedStatusCodes:
+      - 200
+      - 301
+      - 302
+      - 308
+
 
 status-website:
   cname: status.getloy.com
