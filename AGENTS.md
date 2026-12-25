@@ -16,6 +16,23 @@ case), never "GetLoy". (Jeff, 24 Dec 2026)
 | NSSF Exchange Rate | `https://api.getloy.com/rate/nssf` | same secret |
 | NBC Cambodia (upstream) | `https://www.nbc.gov.kh/` | needs the browser User-Agent in the config: NBC answers 403 to default/bot UAs |
 | NSSF Cambodia (upstream) | `https://www.nssf.gov.kh/` | same browser User-Agent |
+| NBC Bakong API (upstream) | `https://api-bakong.nbc.gov.kh/v1/check_transaction_by_md5` | no credentials; 200/401/405 expected; body "currently unavailable" counts as down |
+| ABA PayWay API (upstream) | `https://checkout.payway.com.kh/api/payment-gateway/v1/payments/purchase` | no credentials; 405 expected |
+
+## Naming and ticket policy
+
+- Getloy's own services carry plain names. Third-party services Getloy depends on
+  but does not own carry "(upstream)" (Jeff, 25 Dec 2026: we are not them, we just
+  monitor).
+- Upstream monitors never open incident issues. Issue #6, labelled `maintenance`,
+  lists their slugs in `expectedDown`; while it is open and inside its window,
+  Upptime suppresses issue creation for them. The page card and graphs still show
+  the real status. When an upstream monitor is added or renamed, add its slug to
+  issue #6; extend its `end` (2030-01-01) before it passes, or Upptime closes the
+  issue and tickets resume.
+- Upstream uptime counters start at 2026-01-01: `startTime` in each upstream
+  `history/<slug>.yml` is set to that date so short or broken early history does
+  not dominate the percentages.
 | Bakong API (NBC) | `https://api-bakong.nbc.gov.kh/v1/check_transaction_by_md5` | GET with no token: answers when up (401/405), 503 with "Service is currently unavailable" (errorCode 20) when NBC's API is down, as on 25 Dec 2026 from 16:33 ICT. Never put a Bakong token here: real checks are limited to 100 a day, shared with posinfra |
 | ABA PayWay API | `https://checkout.payway.com.kh/api/payment-gateway/v1/payments/purchase` | GET answers 405 (the API takes POST): proves the gateway answers |
 
