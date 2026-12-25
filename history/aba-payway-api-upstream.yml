@@ -1,0 +1,7 @@
+url: https://checkout.payway.com.kh/api/payment-gateway/v1/payments/purchase
+status: up
+code: 405
+responseTime: 215
+lastUpdated: 2026-12-25T11:56:16.680Z
+startTime: 2026-12-25T11:56:16.465Z
+generator: Upptime <https://github.com/upptime/upptime>
