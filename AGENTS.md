@@ -77,6 +77,10 @@ checked 25 Dec 2026), so it would show down all the time. It needs a check run f
 
 ## Running things by hand
 
+All Upptime workflows share one concurrency group, so never dispatch two of
+them at the same time: the queued run gets cancelled. Dispatch one, wait for
+it to finish, then the next.
+
 ```sh
 # run the monitors now
 gh api repos/getloy/getloy-status/actions/workflows/uptime.yml/dispatches -X POST -f ref=main
