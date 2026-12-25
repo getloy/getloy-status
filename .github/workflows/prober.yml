@@ -22,7 +22,6 @@ jobs:
         run: |
           { echo "== prober run $(date -u +%FT%TZ)"; "$HOME/node/bin/node" prober/probe.mjs; echo "exit=$?"; } > "$HOME/prober-last-run.log" 2>&1
         env:
-        env:
           GETLOY_RATES_API_KEY: ${{ secrets.GETLOY_RATES_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
