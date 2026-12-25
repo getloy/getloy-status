@@ -24,12 +24,14 @@ case), never "GetLoy". (Jeff, 24 Dec 2026)
 - Getloy's own services carry plain names. Third-party services Getloy depends on
   but does not own carry "(upstream)" (Jeff, 25 Dec 2026: we are not them, we just
   monitor).
-- Upstream monitors never open incident issues. Issue #6, labelled `maintenance`,
-  lists their slugs in `expectedDown`; while it is open and inside its window,
-  Upptime suppresses issue creation for them. The page card and graphs still show
-  the real status. When an upstream monitor is added or renamed, add its slug to
-  issue #6; extend its `end` (2030-01-01) before it passes, or Upptime closes the
-  issue and tickets resume.
+- Upstream monitors never open incident issues. Issue #6, labelled
+  `prober-suppression`, lists their slugs in `expectedDown`; while it is open
+  and inside its window, the prober opens no incident issue for them. The page
+  card and graphs still show the real status. When an upstream monitor is added
+  or renamed, add its slug to issue #6; extend its `end` (2030-01-01) before it
+  passes, or the issue closes and tickets resume. The label must never be
+  `maintenance`: the status page renders maintenance-labelled issues as a
+  Scheduled Maintenance banner (that happened once, 25 Dec 2026).
 - Upstream uptime counters start at 2026-01-01: `startTime` in each upstream
   `history/<slug>.yml` is set to that date so short or broken early history does
   not dominate the percentages.
@@ -85,7 +87,7 @@ service installed with `svc.sh`) picks up `.github/workflows/prober.yml` every
 5 minutes and runs `prober/probe.mjs`, a dependency-free node 22 script that
 checks every site in `.upptimerc.yml` and does what the Upptime action did:
 commits `history/<slug>.yml` in the same format, opens and closes incident
-issues (except the slugs listed in the maintenance issue), and sends a
+issues (except the slugs listed in the suppression issue), and sends a
 Telegram message on every state change.
 
 The 5-minute cron lives in `.github/workflows/prober-schedule.yml`: a hosted

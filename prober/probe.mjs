@@ -13,8 +13,10 @@
 //  - history/<slug>.yml per site, one commit per state change, message format
 //    "<emoji> <name> is <status> (<code> in <ms> ms) [skip ci] [upptime]"
 //  - incident issues only for sites that are NOT suppressed: the open issue
-//    labelled "maintenance" lists upstream slugs in its <!-- expectedDown -->
-//    block (we monitor third parties but have no power to fix them)
+//    labelled "prober-suppression" lists upstream slugs in its
+//    <!-- expectedDown --> block (we monitor third parties but have no power
+//    to fix them). The label is NOT "maintenance": the status page renders
+//    maintenance-labelled issues as a Scheduled Maintenance banner.
 //  - Telegram message on every state change, never a daily "all fine"
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
@@ -140,7 +142,9 @@ function gh(path, opts = {}) {
 
 async function suppressedSlugs() {
   if (!TOKEN) return null;
-  const issues = await gh("/repos/" + REPO + "/issues?labels=maintenance&state=open&per_page=5");
+  const issues = await gh(
+    "/repos/" + REPO + "/issues?labels=prober-suppression&state=open&per_page=5"
+  );
   if (!issues) return null;
   const set = new Set();
   for (const issue of issues) {
