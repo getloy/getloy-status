@@ -1,0 +1,25 @@
+# Runs the monitors from the office Pi (Cambodia egress) via the self-hosted
+# runner "innorpi42-prober". The hosted Uptime CI and Response Time CI are
+# disabled: the Pi is the single writer of history/ now. Do not re-enable them
+# without reading AGENTS.md ("Monitoring runs on the office Pi").
+name: Prober CI
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.repository }}-prober
+  cancel-in-progress: false
+jobs:
+  probe:
+    name: Check from the office Pi
+    runs-on: [self-hosted, cambodia]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run prober
+        run: $HOME/node/bin/node prober/probe.mjs
+        env:
+          GETLOY_RATES_API_KEY: ${{ secrets.GETLOY_RATES_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}

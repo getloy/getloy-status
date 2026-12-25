@@ -75,6 +75,36 @@ checked 25 Dec 2026), so it would show down all the time. It needs a check run f
   tag, with `INPUT_COMMAND=update-template`, `GITHUB_REPOSITORY` and a token
   in the environment) and push the result as a human.
 
+## Monitoring runs on the office Pi
+
+Since 25 Dec 2026 the monitors run from the Siem Reap office (innorpi42,
+Raspberry Pi 4, Cambodia egress), not from GitHub's hosted runners, because
+Cambodian bank and gov endpoints (ACLEDA, NBC) refuse datacenter IPs. A
+self-hosted runner named `innorpi42-prober` (labels `self-hosted, cambodia`,
+service installed with `svc.sh`) picks up `.github/workflows/prober.yml` every
+5 minutes and runs `prober/probe.mjs`, a dependency-free node 22 script that
+checks every site in `.upptimerc.yml` and does what the Upptime action did:
+commits `history/<slug>.yml` in the same format, opens and closes incident
+issues (except the slugs listed in the maintenance issue), and sends a
+Telegram message on every state change.
+
+Why not the Upptime action on the Pi: its dist bundles an x86-64 native
+node-libcurl binding; on arm64 the prebuild needs GLIBCXX_3.4.32 and GLIBC_2.38,
+which Debian 12 on the Pi lacks, and compiling node-libcurl 5.0.2 from source
+fails against the Pi's libcurl 7.88 (websocket API change). Do not try again;
+extend probe.mjs instead.
+
+The hosted Uptime CI and Response Time CI workflows are disabled on purpose:
+the Pi is the only writer of `history/`. The hosted Static Site, Summary and
+Graphs workflows still run and consume the Pi's commits.
+
+Repo Actions secrets: `GETLOY_RATES_API_KEY` (rates API checks),
+`TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` (state-change alerts). The runner
+holds its own registration credential; no PAT lives on the Pi.
+
+Node on the Pi lives in `~/node` (v22, arm64 tarball), because the Pi's own
+apt has no node package new enough.
+
 ## Running things by hand
 
 All Upptime workflows share one concurrency group, so never dispatch two of
