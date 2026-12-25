@@ -24,6 +24,7 @@ const TOKEN = process.env.GITHUB_TOKEN || "";
 const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN || "";
 const TG_CHAT = process.env.TELEGRAM_CHAT_ID || "";
 const EMOJI = { up: "🟩", down: "🟥", degraded: "🟨" };
+const DRY = process.argv.includes("--dry-run");
 
 function parseSites(text) {
   const sites = [];
@@ -40,11 +41,11 @@ function parseSites(text) {
       continue;
     }
     if (!inSites) continue;
-    if (indent === 2 && raw.startsWith("- ")) {
+    if (indent === 2 && raw.trimStart().startsWith("- ")) {
       cur = {};
       sites.push(cur);
       listKey = null;
-      const rest = raw.slice(2);
+      const rest = raw.trimStart().slice(2);
       const i = rest.indexOf(":");
       if (i > 0) cur[rest.slice(0, i).trim()] = unquote(rest.slice(i + 1).trim());
       continue;
@@ -205,7 +206,7 @@ async function main() {
       `${EMOJI[r.status]} ${site.name}: ${r.status} (${r.code} in ${r.ms} ms)` +
         (changed ? " [changed]" : "")
     );
-    if (changed) {
+    if (changed && !DRY) {
       writeFileSync(`history/${slugStr}.yml`, yml);
       git(`add history/${slugStr}.yml`);
       git(

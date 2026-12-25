@@ -17,7 +17,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run prober
-        run: $HOME/node/bin/node prober/probe.mjs
+        # tee the last run to a file on the Pi: the jobs API 404s for these
+        # runs, so this file is how anyone reads what the prober did
+        run: |
+          { echo "== prober run $(date -u +%FT%TZ)"; "$HOME/node/bin/node" prober/probe.mjs; echo "exit=$?"; } > "$HOME/prober-last-run.log" 2>&1
+        env:
         env:
           GETLOY_RATES_API_KEY: ${{ secrets.GETLOY_RATES_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
