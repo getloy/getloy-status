@@ -13,3 +13,9 @@ Status page for Getloy ecosystem services, powered by [Upptime](https://upptime.
 
 - NBC Cambodia (nbc.gov.kh)
 - NSSF Cambodia (nssf.gov.kh)
+
+### Payment networks and gateways
+
+- Bakong API (NBC)
+- ABA PayWay API
+- ACLEDA e-payment gateway

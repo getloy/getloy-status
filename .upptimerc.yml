@@ -36,6 +36,34 @@ sites:
       - 302
       - 403
 
+  # Payment networks and gateways (25 Dec 2026, after NBC's Bakong API answered 503 from 16:33).
+  # No credentials: each check only proves the service answers. NBC limits real checks to 100 a day.
+  - name: Bakong API (NBC)
+    url: https://api-bakong.nbc.gov.kh/v1/check_transaction_by_md5
+    headers:
+      - "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    expectedStatusCodes:
+      - 200
+      - 401
+      - 405
+    __dangerous__body_down: "currently unavailable"
+
+  - name: ABA PayWay API
+    url: https://checkout.payway.com.kh/api/payment-gateway/v1/payments/purchase
+    headers:
+      - "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    expectedStatusCodes:
+      - 405
+
+  - name: ACLEDA e-payment gateway
+    url: https://epayment.acledabank.com.kh:8443/
+    headers:
+      - "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    expectedStatusCodes:
+      - 200
+      - 301
+      - 302
+
 status-website:
   cname: status.getloy.com
   logoUrl: https://getloy.com/assets/getloy-logo.svg

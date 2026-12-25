@@ -16,6 +16,9 @@ case), never "GetLoy". (Jeff, 24 Dec 2026)
 | NSSF Exchange Rate | `https://api.getloy.com/rate/nssf` | same secret |
 | NBC Cambodia (upstream) | `https://www.nbc.gov.kh/` | needs the browser User-Agent in the config: NBC answers 403 to default/bot UAs |
 | NSSF Cambodia (upstream) | `https://www.nssf.gov.kh/` | same browser User-Agent |
+| Bakong API (NBC) | `https://api-bakong.nbc.gov.kh/v1/check_transaction_by_md5` | GET with no token: answers when up (401/405), 503 with "Service is currently unavailable" (errorCode 20) when NBC's API is down, as on 25 Dec 2026 from 16:33 ICT. Never put a Bakong token here: real checks are limited to 100 a day, shared with posinfra |
+| ABA PayWay API | `https://checkout.payway.com.kh/api/payment-gateway/v1/payments/purchase` | GET answers 405 (the API takes POST): proves the gateway answers |
+| ACLEDA e-payment gateway | `https://epayment.acledabank.com.kh:8443/` | root answers 302. The API path holds a merchant's service name, which stays out of this public repo |
 
 Known behaviour of the NBC monitor (checked 2026-12-24): NBC answers **403 to
 GitHub Actions runner IPs even with the browser User-Agent** (the same UA gets
