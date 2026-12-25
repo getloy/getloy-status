@@ -96,6 +96,30 @@ async function check(site) {
     }
     return { status, code: res.status, ms };
   } catch {
+    // network-level failure (DNS, connect, timeout): retry before calling it
+    // down, so one blip does not open a ticket or flip the page
+    for (let attempt = 1; attempt < 3; attempt++) {
+      await new Promise((r) => setTimeout(r, 5000));
+      try {
+        const res2 = await fetch(site.url, {
+          headers,
+          redirect: "follow",
+          signal: AbortSignal.timeout(20000),
+        });
+        const ms2 = Date.now() - t0;
+        const body2 = (await res2.text()).slice(0, 4000);
+        let st2;
+        if (site.__dangerous__body_down && body2.includes(site.__dangerous__body_down))
+          st2 = "down";
+        else {
+          const exp2 = (site.expectedStatusCodes || ["200"]).map(Number);
+          st2 = exp2.includes(res2.status) ? "up" : "down";
+        }
+        return { status: st2, code: res2.status, ms: ms2 };
+      } catch {
+        /* keep trying */
+      }
+    }
     return { status: "down", code: 0, ms: Date.now() - t0 };
   } finally {
     clearTimeout(timer);
